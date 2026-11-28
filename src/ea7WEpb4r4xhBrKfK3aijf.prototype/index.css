@@ -1,0 +1,220 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORT — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORT MUST NEVER BE DELETED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss';
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Space Grotesk', ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --dot-bg: #ffffff;
+  --dot-active: #000000;
+  --dot-border: #e5e5e5;
+  --dot-border-active: #000000;
+  --year-stroke: #000000;
+  --year-stroke-dim: #d4d4d4;
+}
+.dark {
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --dot-bg: #262626;
+  --dot-active: #ffffff;
+  --dot-border: #525252;
+  --dot-border-active: #ffffff;
+  --year-stroke: #ffffff;
+  --year-stroke-dim: #525252;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: auto;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Theme switch: circle reveal via View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 9999; }
+.dark::view-transition-old(root) { z-index: 9999; }
+.dark::view-transition-new(root) { z-index: 1; }
+
+/* Mascots */
+@keyframes walk-alive {
+  0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+  25% { transform: translateY(-4px) rotate(15deg) scale(1.1); }
+  50% { transform: translateY(0) rotate(0) scale(1); }
+  75% { transform: translateY(2px) rotate(-15deg) scale(0.9); }
+}
+@keyframes squash {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3, 0.7) translateY(4px); }
+  100% { transform: scale(1); }
+}
+@keyframes speechPop {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.96) translateY(10px); }
+  60% { opacity: 1; transform: translateX(-50%) scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1) translateY(0); }
+}
+@keyframes mascotWave {
+  0% { transform: rotate(-15deg) scale(1); }
+  100% { transform: rotate(20deg) scale(1.2); }
+}
+@keyframes blink {
+  0%, 96%, 98%, 100% { transform: scaleY(1); }
+  97%, 99% { transform: scaleY(0.1); }
+}
+.leg-walk-slow { animation: 0.5s linear infinite walk-alive; }
+.leg-walk-fast { animation: 0.3s linear infinite walk-alive; }
+.anim-squash { animation: squash 0.3s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+
+/* Holographic profile card */
+.pc-card-wrapper {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --pointer-from-top: 0.5;
+  --pointer-from-left: 0.5;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --background-x: 50%;
+  --background-y: 50%;
+  --card-radius: 30px;
+  perspective: 500px;
+  touch-action: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.pc-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background: #000000e6;
+  box-shadow: rgba(0, 0, 0, 0.8) calc((var(--pointer-from-left) * 10px) - 3px)
+    calc((var(--pointer-from-top) * 20px) - 6px) 20px -5px;
+  transform: translateZ(0) rotateX(0) rotateY(0);
+  transition: transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pc-card-wrapper:hover .pc-card {
+  transform: translateZ(0) rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
+  transition: none;
+}
+.pc-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--pointer-x) var(--pointer-y),
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 45%
+  );
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+.pc-card-wrapper:hover .pc-shine { opacity: 1; }
+
+/* Folder */
+.folder-container {
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.folder {
+  position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@media (hover: hover) {
+  .folder:not(.open):hover { transform: translateY(-10px) rotateX(5deg); }
+  .folder:not(.open):hover .folder__front { transform: skew(12deg) scaleY(0.7); }
+  .folder:not(.open):hover .folder__front.right { transform: skew(-12deg) scaleY(0.7); }
+}
+.folder__back {
+  position: relative;
+  width: 100px;
+  height: 80px;
+  background: var(--folder-back-color);
+  border-radius: 0 8px 8px;
+  transition: background-color 0.3s ease-out;
+}
+.folder__back::after {
+  content: '';
+  position: absolute;
+  bottom: 98%;
+  left: 0;
+  width: 32px;
+  height: 10px;
+  background: var(--folder-back-color);
+  border-radius: 5px 5px 0 0;
+  transition: background-color 0.3s ease-out;
+}
+.paper {
+  position: absolute;
+  z-index: 2;
+  bottom: 12%;
+  left: 50%;
+  width: 82%;
+  height: 88%;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #0000000d;
+  border-radius: 4px;
+  box-shadow: 0 2px 5px #0000001a;
+  transform: translate(-50%);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.folder.open .paper:nth-child(1) { transform: translate(-110%, -90%) rotate(-8deg); }
+.folder.open .paper:nth-child(2) { transform: translate(20%, -90%) rotate(8deg); }
+.folder.open .paper:nth-child(3) { z-index: 5; transform: translate(-50%, -120%) rotate(0); }
+.folder__front {
+  position: absolute;
+  bottom: 0;
+  z-index: 10;
+  width: 50.5%;
+  height: 100%;
+  background: var(--folder-color);
+  border-radius: 4px 0 0 8px;
+  transform-origin: 0 100%;
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease-out, opacity 0.25s ease-out;
+}
+.folder__front.right {
+  right: 0;
+  border-radius: 0 8px 8px 0;
+  transform-origin: 100% 100%;
+}
+.folder.open .folder__front { opacity: 0.85; transform: skew(15deg) scaleY(0.3); }
+.folder.open .folder__front.right { transform: skew(-15deg) scaleY(0.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
