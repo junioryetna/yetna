@@ -1,10 +1,17 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Copy, Github, Instagram, Linkedin, Loader2, Mail, Phone, Send } from 'lucide-react'
+import { Check, Copy, Github, Instagram, Linkedin, Loader2, Mail, Phone, Send, type LucideIcon } from 'lucide-react'
 
-type Props = { email: string; location: string; name: string }
+type Props = {
+  email: string
+  location: string
+  name: string
+  linkedin?: string
+  instagram?: string
+  github?: string
+}
 
-export function Contact({ email, location, name }: Props) {
+export function Contact({ email, location, name, linkedin, instagram, github }: Props) {
   const [copied, setCopied] = useState(false)
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle')
 
@@ -77,24 +84,24 @@ export function Contact({ email, location, name }: Props) {
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Réseaux</p>
               <div className="flex gap-4">
-                {[
-                  [Linkedin, 'LinkedIn'],
-                  [Github, 'GitHub'],
-                  [Instagram, 'Instagram'],
-                ].map(([Icon, label]) => {
-                  const I = Icon as typeof Mail
-                  return (
+                {([
+                  { Icon: Linkedin, label: 'LinkedIn', href: linkedin },
+                  { Icon: Instagram, label: 'Instagram', href: instagram },
+                  { Icon: Github, label: 'GitHub', href: github },
+                ] satisfies { Icon: LucideIcon; label: string; href?: string }[])
+                  .filter(({ href }) => href)
+                  .map(({ Icon, label, href }) => (
                     <a
-                      key={label as string}
-                      href="#"
-                      onClick={(e) => e.preventDefault()}
-                      aria-label={label as string}
+                      key={label}
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={label}
                       className="flex h-14 w-14 items-center justify-center rounded-xl border border-neutral-800 bg-black text-white transition-colors duration-200 hover:bg-white hover:text-black dark:border-neutral-200 dark:bg-white dark:text-black dark:hover:bg-black dark:hover:text-white"
                     >
-                      <I className="h-5 w-5" />
+                      <Icon className="h-5 w-5" />
                     </a>
-                  )
-                })}
+                  ))}
               </div>
             </div>
           </div>

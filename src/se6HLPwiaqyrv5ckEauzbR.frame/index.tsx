@@ -12,7 +12,7 @@ import { Mascots } from './components/Mascots'
 type Props = Partial<typeof args>
 
 export default function Accueil(props: Props) {
-  const { name, role, location, available, email } = { ...args, ...props }
+  const { name, role, location, available, email, linkedin, instagram, github } = { ...args, ...props }
   return (
     <div className="min-h-full bg-white font-mono text-black transition-colors duration-300 dark:bg-black dark:text-white">
       <Nav />
@@ -23,7 +23,7 @@ export default function Accueil(props: Props) {
             <About name={name} role={role} />
             <Projects />
             <Journey />
-            <Contact email={email} location={location} name={name} />
+            <Contact email={email} location={location} name={name} linkedin={linkedin} instagram={instagram} github={github} />
           </div>
         </div>
       </main>
@@ -39,6 +39,9 @@ export const args = {
   location: 'Douala, CM',
   email: 'juliodifo155@gmail.com',
   available: true,
+  linkedin: 'https://www.linkedin.com/in/julio-yetna-5676a331a',
+  instagram: '',
+  github: 'https://github.com/junioryetna',
 }
 
 export const argTypes = {
@@ -47,4 +50,7 @@ export const argTypes = {
   location: { control: 'text' },
   email: { control: 'text' },
   available: { control: 'boolean' },
+  linkedin: { control: 'text' },
+  instagram: { control: 'text' },
+  github: { control: 'text' },
 }

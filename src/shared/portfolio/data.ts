@@ -1,12 +1,12 @@
 export const IMAGES = {
   portrait: 'https://cdn.magicpatterns.com/uploads/b1MujGX4A3deNZCqsZPWKr/photo_2026-11-28_17-54-24.jpg',
   finance: 'https://cdn.magicpatterns.com/patterns/generated-images/6e35bedc-6325-424c-ad3c-6be2b3de7de3.jpg',
-  restaurant: 'https://cdn.magicpatterns.com/patterns/generated-images/f890a090-403b-4f0f-a8ae-616c7f53118f.jpg',
-  dashboard: 'https://cdn.magicpatterns.com/patterns/generated-images/b29a7fb1-9e42-4637-b3c9-392014ac221d.jpg',
-  team: 'https://cdn.magicpatterns.com/patterns/generated-images/7203b2cd-b591-47b3-9fd5-245486e2b3d3.jpg',
-  kays: 'https://cdn.magicpatterns.com/patterns/generated-images/d54bc95a-4b24-4071-8c4a-4221645e85b6.jpg',
-  ecosigna: 'https://cdn.magicpatterns.com/patterns/generated-images/f3ce284d-3505-4f65-8078-ba15b46ada81.jpg',
-  portfolio: 'https://cdn.magicpatterns.com/patterns/generated-images/5e9c61e5-82f4-4904-bf74-b0eda84da509.jpg',
+  restaurant: new URL('./images/siterestaur4.png', import.meta.url).href,
+  dashboard: new URL('./images/j2.jpg', import.meta.url).href,
+  team:  new URL('./images/j5.jpg', import.meta.url).href,
+  kays: new URL('./images/j3.jpg', import.meta.url).href,
+  ecosigna: new URL('./images/j1.jpg', import.meta.url).href,
+  portfolio: new URL('./images/j4.png', import.meta.url).href,
 }
 
 export const HERO_PILLS = [

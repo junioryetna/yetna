@@ -86,7 +86,7 @@ export function Nav() {
           className="z-20 flex h-10 w-10 items-center justify-center rounded-xl bg-black text-lg font-bold tracking-tighter text-white dark:bg-white dark:text-black"
           aria-label="Retour en haut"
         >
-          AM
+          JY
         </a>
 
         <div className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-6 lg:flex xl:gap-8">
