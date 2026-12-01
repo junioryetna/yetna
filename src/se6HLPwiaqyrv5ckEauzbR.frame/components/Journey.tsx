@@ -50,7 +50,7 @@ export function Journey() {
               className="absolute bottom-2 left-0 -z-10 h-3 w-full origin-left bg-black/10 dark:bg-white/15"
             />
           </h2>
-          <p className="mx-auto max-w-xl text-sm font-medium text-neutral-500 md:text-lg">
+          <p className="mx-auto max-w-xl text-xl font-medium text-neutral-500 md:text-xl">
             Comprendre le besoin, livrer une application qui tient dans le temps.
           </p>
         </motion.div>
@@ -154,21 +154,21 @@ function JourneyStep({
         >
           <div style={{ transform: 'translateZ(20px)' }}>
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-black px-3 py-1 text-[10px] font-bold tracking-widest text-white dark:bg-white dark:text-black md:hidden">{step.year}</span>
-              <span className="w-max rounded-full bg-neutral-900 px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest text-white dark:bg-neutral-700">{step.type}</span>
+              <span className="rounded-full bg-black px-3 py-1 text-lg font-bold tracking-widest text-white dark:bg-white dark:text-black md:hidden">{step.year}</span>
+              <span className="w-max rounded-full bg-neutral-900 px-2.5 py-1 text-lg font-bold uppercase tracking-widest text-white dark:bg-neutral-700">{step.type}</span>
             </div>
             <div className="mb-4 flex flex-col gap-1.5">
-              <h3 className="mt-1 text-xl font-bold uppercase leading-tight md:text-2xl">{step.role}</h3>
-              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+              <h3 className="mt-1 text-2xl font-bold uppercase leading-tight md:text-2xl">{step.role}</h3>
+              <div className="flex items-center gap-2 text-lg font-bold uppercase tracking-wide text-neutral-500">
                 <MapPin className="h-3 w-3" /> <span>{step.company}</span>
               </div>
             </div>
-            <p className="mb-6 text-xs font-medium leading-relaxed text-neutral-600 dark:text-neutral-400">{step.description}</p>
+            <p className="mb-6 text-lg font-medium leading-relaxed text-neutral-600 dark:text-neutral-400">{step.description}</p>
             <div className="flex flex-wrap gap-2 border-t border-black/10 pt-4 dark:border-white/10">
               {step.skills.map((s) => (
                 <span
                   key={s}
-                  className="cursor-default rounded border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-[9px] font-bold uppercase text-neutral-600 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
+                  className="cursor-default rounded border border-neutral-200 bg-neutral-50 px-2.5 py-1 text-lg font-bold uppercase text-neutral-600 transition-colors duration-200 hover:border-black hover:bg-black hover:text-white dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300 dark:hover:border-white dark:hover:bg-white dark:hover:text-black"
                 >
                   {s}
                 </span>
@@ -243,10 +243,10 @@ function JourneyStep({
               ))}
             />
             <div className="mt-5 flex flex-col items-center gap-1 transition-opacity duration-300" style={{ opacity: active ? 1 : 0.5 }}>
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Archives</span>
+              <span className="text-lg font-bold uppercase tracking-[0.2em]">Archives</span>
               <div className="h-[1px] w-8 bg-black/20 dark:bg-white/20" />
-              <span className="text-[9px] font-bold text-neutral-400 md:hidden">Touchez pour ouvrir</span>
-              <span className="hidden text-[9px] font-bold text-neutral-400 md:inline">Cliquer le dossier</span>
+              <span className="text-lg font-bold text-neutral-400 md:hidden">Touchez pour ouvrir</span>
+              <span className="hidden text-lg font-bold text-neutral-400 md:inline">Cliquer le dossier</span>
             </div>
           </div>
         </div>

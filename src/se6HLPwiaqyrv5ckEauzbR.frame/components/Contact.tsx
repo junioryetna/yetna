@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, Copy, Github, Instagram, Linkedin, Loader2, Mail, Phone, Send, type LucideIcon } from 'lucide-react'
+import { Check, Copy, Github, Instagram, Linkedin, Mail, Phone, Send, type LucideIcon } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 
 type Props = {
   email: string
@@ -13,7 +14,8 @@ type Props = {
 
 export function Contact({ email, location, name, linkedin, instagram, github }: Props) {
   const [copied, setCopied] = useState(false)
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [sendError, setSendError] = useState('')
 
   const copy = () => {
     navigator.clipboard?.writeText(email).catch(() => {})
@@ -21,10 +23,43 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    const formData = new FormData(e.currentTarget as HTMLFormElement)
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    const senderName = String(formData.get('name') ?? '').trim()
+    const senderEmail = String(formData.get('senderEmail') ?? '').trim()
+    const subject = String(formData.get('subject') ?? 'Question générale').trim()
+    const message = String(formData.get('message') ?? '').trim()
+
+    if (!serviceId || !templateId || !publicKey) {
+      setSendError('Configuration EmailJS incomplète : ajoutez le Service ID et le Template ID dans .env.local, puis redémarrez Vite.')
+      setStatus('error')
+      return
+    }
+
     setStatus('sending')
-    setTimeout(() => setStatus('success'), 1200)
+    setSendError('')
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: String(formData.get('name') ?? '').trim(),
+          reply_to: String(formData.get('senderEmail') ?? '').trim(),
+          subject: String(formData.get('subject') ?? 'Question générale').trim(),
+          message: String(formData.get('message') ?? '').trim(),
+        },
+        { publicKey },
+      )
+      setStatus('success')
+    } catch {
+      setSendError('EmailJS n’a pas pu envoyer le message. Vérifiez sa configuration puis réessayez.')
+      setStatus('error')
+    }
   }
 
   const field =
@@ -51,14 +86,14 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.15 }}
-              className="mb-12 max-w-md text-lg text-neutral-400 dark:text-neutral-500"
+              className="mb-12 max-w-md text-xl text-neutral-400 dark:text-neutral-500"
             >
               Décrivez votre besoin en quelques lignes : contexte, échéance et stack envisagée. Je réponds sous 48 heures
               ouvrées.
             </motion.p>
 
             <div className="mb-10">
-              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">E-mail direct</p>
+              <p className="mb-4 text-lg font-bold uppercase tracking-wider text-neutral-500">E-mail direct</p>
               <button
                 onClick={copy}
                 aria-label="Copier l’adresse e-mail"
@@ -67,7 +102,7 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
                 <div className="rounded-full border border-neutral-800 bg-black p-3 transition-colors group-hover:border-white dark:border-neutral-300 dark:bg-white dark:group-hover:border-black">
                   <Mail className="h-5 w-5" />
                 </div>
-                <span className="min-w-0 flex-1 truncate text-left text-lg font-bold tracking-tight">{email}</span>
+                <span className="min-w-0 flex-1 truncate text-left text-xl font-bold tracking-tight">{email}</span>
                 {copied ? <Check className="h-5 w-5 shrink-0 text-green-500" /> : <Copy className="h-5 w-5 shrink-0 text-neutral-500 group-hover:text-white dark:group-hover:text-black" />}
               </button>
               <a
@@ -77,12 +112,12 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
                 <div className="rounded-full border border-neutral-800 bg-black p-3 dark:border-neutral-300 dark:bg-white">
                   <Phone className="h-5 w-5" />
                 </div>
-                <span className="text-lg font-bold tracking-tight">+237 6 58 71 44 32</span>
+                <span className="text-xl font-bold tracking-tight">+237 6 58 71 44 32</span>
               </a>
             </div>
 
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Réseaux</p>
+              <p className="mb-4 text-lg font-bold uppercase tracking-wider text-neutral-500">Réseaux</p>
               <div className="flex gap-4">
                 {([
                   { Icon: Linkedin, label: 'LinkedIn', href: linkedin },
@@ -123,12 +158,12 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
                     transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
                     className="flex min-h-[420px] flex-col items-center justify-center text-center"
                   >
-                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-500 text-black">
-                      <Check className="h-10 w-10" />
+                    <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-white text-black dark:bg-black dark:text-white">
+                      <Mail className="h-10 w-10" />
                     </div>
                     <h3 className="mb-2 text-2xl font-bold">Message envoyé !</h3>
-                    <p className="text-neutral-400 dark:text-neutral-500">Merci, je vous réponds sous 48 heures ouvrées.</p>
-                    <button onClick={() => setStatus('idle')} className="mt-8 border-b border-current pb-1 text-sm font-bold">
+                    <p className="max-w-sm text-neutral-400 dark:text-neutral-500">Merci, je vous réponds sous 48 heures ouvrées.</p>
+                    <button onClick={() => setStatus('idle')} className="mt-8 border-b border-current pb-1 text-xl font-bold">
                       Envoyer un autre message
                     </button>
                   </motion.div>
@@ -136,40 +171,35 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
                   <motion.form key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} onSubmit={submit} className="flex flex-col gap-6">
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                       <label className="space-y-2">
-                        <span className="text-xs font-bold uppercase text-neutral-500">Votre nom</span>
-                        <input required placeholder="Jeanne Dupont" className={field} />
+                        <span className="text-lg font-bold uppercase text-neutral-500">Votre nom</span>
+                        <input required name="name" autoComplete="name" placeholder="Jeanne Dupont" className={field} />
                       </label>
                       <label className="space-y-2">
-                        <span className="text-xs font-bold uppercase text-neutral-500">Votre e-mail</span>
-                        <input required type="email" placeholder="jeanne@exemple.fr" className={field} />
+                        <span className="text-lg font-bold uppercase text-neutral-500">Votre e-mail</span>
+                        <input required name="senderEmail" type="email" autoComplete="email" placeholder="jeanne@exemple.fr" className={field} />
                       </label>
                     </div>
                     <label className="space-y-2">
-                      <span className="text-xs font-bold uppercase text-neutral-500">Sujet</span>
-                      <select className={`${field} cursor-pointer appearance-none`}>
+                      <span className="text-lg font-bold uppercase text-neutral-500">Sujet</span>
+                      <select name="subject" className={`${field} cursor-pointer appearance-none`}>
                         <option>Collaboration sur un projet</option>
                         <option>Offre d’emploi</option>
                         <option>Question générale</option>
                       </select>
                     </label>
                     <label className="space-y-2">
-                      <span className="text-xs font-bold uppercase text-neutral-500">Message</span>
-                      <textarea required rows={5} placeholder="Parlez-moi de votre projet…" className={`${field} resize-none`} />
+                      <span className="text-lg font-bold uppercase text-neutral-500">Message</span>
+                      <textarea required name="message" rows={5} placeholder="Parlez-moi de votre projet…" className={`${field} resize-none`} />
                     </label>
+                    {status === 'error' && (
+                      <p role="alert" className="text-xl text-red-400">{sendError}</p>
+                    )}
                     <button
                       type="submit"
                       disabled={status === 'sending'}
                       className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 font-bold text-black transition-colors hover:bg-neutral-200 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-black dark:text-white dark:hover:bg-neutral-800"
                     >
-                      {status === 'sending' ? (
-                        <>
-                          <Loader2 className="h-5 w-5 animate-spin" /> ENVOI…
-                        </>
-                      ) : (
-                        <>
-                          ENVOYER <Send className="h-5 w-5" />
-                        </>
-                      )}
+                      {status === 'sending' ? 'ENVOI…' : 'ENVOYER'} <Send className="h-5 w-5" />
                     </button>
                   </motion.form>
                 )}
@@ -178,7 +208,7 @@ export function Contact({ email, location, name, linkedin, instagram, github }: 
           </motion.div>
         </div>
 
-        <div className="flex w-full flex-col items-center justify-between gap-4 border-t border-neutral-900 pt-8 text-xs text-neutral-500 dark:border-neutral-200 md:flex-row">
+        <div className="flex w-full flex-col items-center justify-between gap-4 border-t border-neutral-900 pt-8 text-lg text-neutral-500 dark:border-neutral-200 md:flex-row">
           <p>
             © {new Date().getFullYear()} {name}. Tous droits réservés.
           </p>

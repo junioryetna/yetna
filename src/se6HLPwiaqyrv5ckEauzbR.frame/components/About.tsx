@@ -50,7 +50,7 @@ export function About({ name, role }: Props) {
                 <Hand className="h-6 w-6" />
               </div>
               <h3 className="text-2xl font-bold uppercase leading-tight md:text-3xl">Salut, moi c’est {name}.</h3>
-              <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-base">
+              <p className="text-xl leading-relaxed text-neutral-600 dark:text-neutral-400 md:text-xl">
                 {role} depuis 2024, basé à Logpom, Douala. J’interviens de la maquette à la mise en production, côté
                 interface comme côté serveur, sur des applications web et mobiles.
                 <br />
@@ -60,9 +60,9 @@ export function About({ name, role }: Props) {
               </p>
               <div className="pt-2">
                 <a
-                  href="#"
-                  onClick={(e) => e.preventDefault()}
-                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-black px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-white transition-transform duration-150 ease-out hover:scale-105 active:scale-95 dark:bg-white dark:text-black"
+                  href={`${import.meta.env.BASE_URL}CV-Julio-Yetna.pdf`}
+                  download="CV-Julio-Yetna.pdf"
+                  className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-black px-6 py-3 text-lg font-bold uppercase tracking-[0.2em] text-white transition-transform duration-150 ease-out hover:scale-105 active:scale-95 dark:bg-white dark:text-black"
                 >
                   <span className="absolute inset-0 translate-y-full bg-white/15 transition-transform duration-300 ease-out group-hover:translate-y-0 dark:bg-black/10" />
                   <Download size={14} strokeWidth={2.5} className="relative z-10" />
@@ -89,22 +89,22 @@ export function About({ name, role }: Props) {
                 <div className="rounded-full border border-black bg-white p-3 shadow-sm dark:border-neutral-500 dark:bg-neutral-900">
                   <Briefcase className="h-6 w-6" />
                 </div>
-                <span className="rounded-full border border-black bg-black px-2 py-1 text-[10px] font-bold uppercase text-white dark:border-white dark:bg-white dark:text-black">
+                <span className="rounded-full border border-black bg-black px-2 py-1 text-lg font-bold uppercase text-white dark:border-white dark:bg-white dark:text-black">
                   Freelance
                 </span>
               </div>
               <div className="space-y-3">
                 <div>
-                  <h5 className="mb-1 flex items-center gap-1 text-xs font-bold uppercase text-neutral-500 dark:text-neutral-400">
+                  <h5 className="mb-1 flex items-center gap-1 text-lg font-bold uppercase text-neutral-500 dark:text-neutral-400">
                     <MapPin className="h-3 w-3" /> Logpom, Douala — Cameroun
                   </h5>
-                  <h4 className="text-lg font-bold uppercase leading-tight">Développeur full-stack</h4>
+                  <h4 className="text-xl font-bold uppercase leading-tight">Développeur full-stack</h4>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-[10px] font-bold uppercase text-neutral-400 dark:text-neutral-500">Langues :</p>
+                  <p className="text-lg font-bold uppercase text-neutral-400 dark:text-neutral-500">Langues :</p>
                   <div className="flex flex-wrap gap-1">
                     {['Français (natif)', 'Anglais (professionnel)', 'Sur place à Douala', 'À distance'].map((c) => (
-                      <span key={c} className="rounded border border-neutral-200 bg-white px-2 py-1 text-[9px] font-semibold text-neutral-600 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
+                      <span key={c} className="rounded border border-neutral-200 bg-white px-2 py-1 text-lg font-semibold text-neutral-600 dark:border-neutral-600 dark:bg-neutral-700 dark:text-neutral-300">
                         {c}
                       </span>
                     ))}
@@ -115,8 +115,8 @@ export function About({ name, role }: Props) {
                 <div className="flex items-end gap-2">
                   <span className="text-4xl font-bold">2024</span>
                   <div className="flex flex-col justify-end pb-1">
-                    <span className="text-[10px] font-bold uppercase leading-tight text-blue-800 dark:text-blue-400">En activité depuis</span>
-                    <span className="text-[10px] font-semibold text-neutral-500 dark:text-neutral-400">web & mobile</span>
+                    <span className="text-lg font-bold uppercase leading-tight text-blue-800 dark:text-blue-400">En activité depuis</span>
+                    <span className="text-lg font-semibold text-neutral-500 dark:text-neutral-400">web & mobile</span>
                   </div>
                 </div>
               </div>
@@ -128,12 +128,12 @@ export function About({ name, role }: Props) {
               <div className="rounded-lg bg-black p-2 text-white dark:bg-white dark:text-black">
                 <Terminal className="h-5 w-5" />
               </div>
-              <h3 className="text-xl font-bold uppercase tracking-tight md:text-2xl">Stack technique</h3>
+              <h3 className="text-2xl font-bold uppercase tracking-tight md:text-2xl">Stack technique</h3>
             </div>
             <div className="flex flex-col gap-6">
               {STACK.map((group) => (
                 <div key={group.title}>
-                  <h4 className="mb-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400 md:text-xs">{group.title}</h4>
+                  <h4 className="mb-3 text-lg font-bold uppercase tracking-widest text-neutral-400 md:text-lg">{group.title}</h4>
                   <div className="flex flex-wrap gap-2 md:gap-2.5">
                     {group.items.map(([label, Icon]) => (
                       <div
@@ -141,7 +141,7 @@ export function About({ name, role }: Props) {
                         className="flex cursor-default items-center gap-1.5 rounded-md border border-neutral-200 bg-neutral-100 px-3 py-1.5 transition-colors hover:border-black dark:border-neutral-700 dark:bg-neutral-800 dark:hover:border-white"
                       >
                         <Icon size={14} className="opacity-70" />
-                        <span className="text-xs font-bold tracking-tight text-neutral-700 dark:text-neutral-300">{label}</span>
+                        <span className="text-lg font-bold tracking-tight text-neutral-700 dark:text-neutral-300">{label}</span>
                       </div>
                     ))}
                   </div>
@@ -154,7 +154,7 @@ export function About({ name, role }: Props) {
             <div className="grid h-full items-center gap-8 md:grid-cols-2">
               <div>
                 <h3 className="mb-2 text-2xl font-bold uppercase md:text-3xl">Mon focus</h3>
-                <p className="text-sm leading-relaxed text-neutral-400 dark:text-neutral-500">
+                <p className="text-xl leading-relaxed text-neutral-400 dark:text-neutral-500">
                   Des composants clairs, typés et testés plutôt que des abstractions prématurées. Et une vraie attention à
                   l’accessibilité et à la performance : navigation au clavier, contrastes suffisants, pages rapides même sur
                   une connexion mobile moyenne.
@@ -172,7 +172,7 @@ export function About({ name, role }: Props) {
                       className="flex items-center gap-3 rounded-xl border border-neutral-700 bg-neutral-900/50 px-5 py-3 transition-colors duration-300 hover:border-white dark:border-neutral-300 dark:bg-black/5 dark:hover:border-black"
                     >
                       <I className="h-5 w-5" />
-                      <span className="whitespace-nowrap text-sm font-bold tracking-wide">{label as string}</span>
+                      <span className="whitespace-nowrap text-xl font-bold tracking-wide">{label as string}</span>
                     </div>
                   )
                 })}

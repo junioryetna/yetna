@@ -40,7 +40,7 @@ export function Projects() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-md text-left text-sm text-neutral-400 dark:text-neutral-500 md:text-right md:text-base"
+            className="max-w-md text-left text-xl text-neutral-400 dark:text-neutral-500 md:text-right md:text-xl"
           >
             Des produits utiles avant d’être jolis : des données justes, de l’automatisation, et une expérience qui ne
             fait pas réfléchir.
@@ -82,7 +82,7 @@ export function Projects() {
               <div className="relative h-48 w-full border-b border-neutral-800 bg-black md:h-64">
                 <img src={open.image} alt={open.title} className="h-full w-full object-cover opacity-50" />
                 <div className="absolute bottom-6 left-6 right-16 md:left-10">
-                  <span className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black">
+                  <span className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-lg font-bold uppercase tracking-widest text-black">
                     Étude de cas
                   </span>
                   <h3 className="text-2xl font-bold uppercase leading-tight md:text-4xl">{open.title}</h3>
@@ -91,27 +91,27 @@ export function Projects() {
               <div className="space-y-8 p-6 text-neutral-300 md:p-10">
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                   <div className="space-y-3">
-                    <h4 className="flex items-center gap-2 text-lg font-bold uppercase tracking-wider text-white">
+                    <h4 className="flex items-center gap-2 text-xl font-bold uppercase tracking-wider text-white">
                       <span className="h-2 w-2 rounded-full bg-red-500" /> Le problème
                     </h4>
-                    <p className="text-sm leading-relaxed">{open.caseStudy.problem}</p>
+                    <p className="text-xl leading-relaxed">{open.caseStudy.problem}</p>
                   </div>
                   <div className="space-y-3">
-                    <h4 className="flex items-center gap-2 text-lg font-bold uppercase tracking-wider text-white">
+                    <h4 className="flex items-center gap-2 text-xl font-bold uppercase tracking-wider text-white">
                       <span className="h-2 w-2 rounded-full bg-green-500" /> La solution
                     </h4>
-                    <p className="text-sm leading-relaxed">{open.caseStudy.solution}</p>
+                    <p className="text-xl leading-relaxed">{open.caseStudy.solution}</p>
                   </div>
                 </div>
                 <div className="h-px w-full bg-neutral-800" />
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
                   <div className="space-y-3 md:col-span-2">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-white">Contexte</h4>
-                    <p className="text-sm leading-relaxed">{open.caseStudy.context}</p>
+                    <h4 className="text-xl font-bold uppercase tracking-wider text-white">Contexte</h4>
+                    <p className="text-xl leading-relaxed">{open.caseStudy.context}</p>
                   </div>
                   <div className="space-y-3">
-                    <h4 className="text-lg font-bold uppercase tracking-wider text-white">Fonctionnalités</h4>
-                    <ul className="space-y-2 text-sm">
+                    <h4 className="text-xl font-bold uppercase tracking-wider text-white">Fonctionnalités</h4>
+                    <ul className="space-y-2 text-xl">
                       {open.caseStudy.features.map((f) => (
                         <li key={f} className="flex items-start gap-2">
                           <span className="mt-0.5 text-white">▹</span>
@@ -127,16 +127,16 @@ export function Projects() {
                       href={open.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex items-center gap-2 rounded bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 active:scale-95"
+                      className="flex items-center gap-2 rounded bg-white px-5 py-2.5 text-lg font-bold uppercase tracking-widest text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 active:scale-95"
                     >
                       Visiter le site <ArrowUpRight size={14} />
                     </a>
                   ) : (
-                    <span className="flex cursor-not-allowed items-center gap-2 rounded border border-neutral-700 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-neutral-400">
+                    <span className="flex cursor-not-allowed items-center gap-2 rounded border border-neutral-700 px-5 py-2.5 text-lg font-bold uppercase tracking-widest text-neutral-400">
                       Visiter le site <ArrowUpRight size={14} />
                     </span>
                   )}
-                  {!open.demo && <span className="text-xs text-neutral-400">Lien bientôt disponible</span>}
+                  {!open.demo && <span className="text-lg text-neutral-400">Lien bientôt disponible</span>}
                 </div>
               </div>
             </motion.div>
@@ -165,31 +165,31 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
     >
       <div className="order-2 flex flex-col gap-6 md:order-1 md:col-span-5 md:gap-8">
         <div>
-          <span className="mb-3 inline-block rounded-full border border-neutral-700 bg-neutral-900/50 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-neutral-400 dark:border-neutral-300 dark:bg-neutral-100/50 dark:text-neutral-600 md:mb-4">
+          <span className="mb-3 inline-block rounded-full border border-neutral-700 bg-neutral-900/50 px-3 py-1 text-lg font-bold uppercase tracking-widest text-neutral-400 dark:border-neutral-300 dark:bg-neutral-100/50 dark:text-neutral-600 md:mb-4">
             {project.category}
           </span>
           <h3 className="text-3xl font-bold uppercase leading-tight text-white transition-colors duration-300 group-hover:text-neutral-300 dark:text-black dark:group-hover:text-neutral-600 md:text-5xl">
             {project.title}
           </h3>
         </div>
-        <p className="text-sm leading-relaxed text-neutral-400 dark:text-neutral-500">{project.description}</p>
+        <p className="text-xl leading-relaxed text-neutral-400 dark:text-neutral-500">{project.description}</p>
         <div className="grid grid-cols-3 gap-4 border-l-2 border-neutral-800 pl-4 dark:border-neutral-200">
           {project.stats.map((s) => (
             <div key={s.label} className="min-w-0">
-              <p className="text-lg font-bold text-white dark:text-black md:text-xl">{s.value}</p>
-              <p className="text-[9px] uppercase tracking-wider text-neutral-500 dark:text-neutral-400 md:text-[10px]">{s.label}</p>
+              <p className="text-xl font-bold text-white dark:text-black md:text-2xl">{s.value}</p>
+              <p className="text-lg uppercase tracking-wider text-neutral-500 dark:text-neutral-400 md:text-lg">{s.label}</p>
             </div>
           ))}
         </div>
         <div className="flex flex-wrap gap-2">
           {project.tech.map((t) => (
-            <span key={t} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-[10px] font-bold text-neutral-300 dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-700">
+            <span key={t} className="rounded border border-neutral-800 bg-neutral-900 px-3 py-2 text-lg font-bold text-neutral-300 dark:border-neutral-200 dark:bg-neutral-100 dark:text-neutral-700">
               {t}
             </span>
           ))}
         </div>
         <div className="mt-auto flex flex-wrap items-center gap-6 pt-4">
-          <button onClick={onOpen} className="group/btn relative flex items-center gap-2 overflow-hidden pb-1 text-sm font-bold text-white dark:text-black">
+          <button onClick={onOpen} className="group/btn relative flex items-center gap-2 overflow-hidden pb-1 text-xl font-bold text-white dark:text-black">
             <span className="absolute bottom-0 left-0 h-[1px] w-full origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover/btn:scale-x-100 dark:bg-black" />
             <FileText className="h-4 w-4" /> Lire l’étude de cas
           </button>
@@ -198,7 +198,7 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
               href={project.demo}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-2 rounded bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 dark:bg-black dark:text-white dark:hover:bg-neutral-700"
+              className="flex items-center gap-2 rounded bg-white px-5 py-2.5 text-lg font-bold uppercase tracking-widest text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 dark:bg-black dark:text-white dark:hover:bg-neutral-700"
             >
               Voir le site <ArrowUpRight size={14} />
             </a>
@@ -224,7 +224,7 @@ function ProjectRow({ project, index, onOpen }: { project: Project; index: numbe
           <img src={project.image} alt={project.title} loading="lazy" className="absolute inset-0 h-full w-full rounded-2xl object-cover" />
           <div className="absolute inset-0 rounded-2xl bg-black/40 transition-colors duration-300 group-hover:bg-black/10" />
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center" style={{ transform: 'translateZ(50px)' }}>
-            <div className="flex scale-95 items-center gap-2 rounded-full bg-white/90 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black opacity-0 shadow-2xl backdrop-blur-sm transition-[opacity,transform] duration-200 ease-out group-hover:scale-100 group-hover:opacity-100">
+            <div className="flex scale-95 items-center gap-2 rounded-full bg-white/90 px-6 py-3 text-lg font-bold uppercase tracking-widest text-black opacity-0 shadow-2xl backdrop-blur-sm transition-[opacity,transform] duration-200 ease-out group-hover:scale-100 group-hover:opacity-100">
               <FileText className="h-4 w-4" /> Voir l’étude de cas
             </div>
           </div>

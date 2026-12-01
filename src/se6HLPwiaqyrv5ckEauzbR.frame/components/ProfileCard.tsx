@@ -83,12 +83,12 @@ export function ProfileCard({ handle }: { handle: string }) {
           <div className="pc-shine" />
           <div className="absolute inset-x-5 bottom-5 z-10 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-black/70 px-3.5 py-3 backdrop-blur-md">
             <div className="flex min-w-0 flex-col gap-0.5">
-              <span className="truncate text-sm font-bold tracking-wide text-white">@{handle}</span>
-              <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-white/60">
+              <span className="truncate text-xl font-bold tracking-wide text-white">@{handle}</span>
+              <span className="flex items-center gap-1.5 text-lg uppercase tracking-widest text-white/60">
                 <span className="h-1.5 w-1.5 rounded-full bg-green-500" /> En ligne
               </span>
             </div>
-            <button className="shrink-0 rounded-md border border-white bg-white px-4 py-2 text-xs font-bold uppercase tracking-wide text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 active:scale-95">
+            <button className="shrink-0 rounded-md border border-white bg-white px-4 py-2 text-lg font-bold uppercase tracking-wide text-black transition-[transform,background-color] duration-150 ease-out hover:scale-105 hover:bg-neutral-300 active:scale-95">
               Me recruter
             </button>
           </div>

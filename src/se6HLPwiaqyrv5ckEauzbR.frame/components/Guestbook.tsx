@@ -51,8 +51,8 @@ export function Guestbook() {
           className="group flex select-none items-center gap-1.5 rounded-full border-2 border-black bg-white px-3 py-1.5 text-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] dark:border-white dark:bg-neutral-900 dark:text-white dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.25)] sm:gap-2 sm:px-5 sm:py-3 sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
         >
           <NotebookPen className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:rotate-6 sm:h-4 sm:w-4" />
-          <span className="whitespace-nowrap text-[11px] font-bold tracking-tight sm:text-sm">Livre d’or</span>
-          <span className="rounded-md border border-neutral-300 bg-neutral-100 px-1.5 text-[10px] font-bold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 sm:text-xs">
+          <span className="whitespace-nowrap text-lg font-bold tracking-tight sm:text-xl">Livre d’or</span>
+          <span className="rounded-md border border-neutral-300 bg-neutral-100 px-1.5 text-lg font-bold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200 sm:text-lg">
             {messages.length}
           </span>
         </button>
@@ -84,31 +84,31 @@ export function Guestbook() {
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold tracking-tight">~/livre-d-or.log</span>
-                      <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
+                      <span className="text-xl font-bold tracking-tight">~/livre-d-or.log</span>
+                      <span className="rounded border border-emerald-500/20 bg-emerald-500/10 px-1.5 py-0.5 text-lg font-bold uppercase text-emerald-600 dark:text-emerald-400">
                         Live
                       </span>
                     </div>
-                    <p className="text-[10px] text-neutral-500">{messages.length} messages</p>
+                    <p className="text-lg text-neutral-500">{messages.length} messages</p>
                   </div>
                 </div>
                 <button
                   onClick={close}
-                  className="flex items-center gap-1.5 rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0px_0px_#000] transition-[transform,box-shadow] duration-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,0.2)]"
+                  className="flex items-center gap-1.5 rounded-lg border-2 border-black bg-white px-3 py-1.5 text-lg font-bold shadow-[2px_2px_0px_0px_#000] transition-[transform,box-shadow] duration-100 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none dark:border-neutral-700 dark:bg-neutral-800 dark:shadow-[2px_2px_0px_0px_rgba(255,255,255,0.2)]"
                 >
-                  <span className="hidden text-[10px] text-neutral-500 sm:inline">ÉCHAP</span>
+                  <span className="hidden text-lg text-neutral-500 sm:inline">ÉCHAP</span>
                   <X className="h-3.5 w-3.5" />
                 </button>
               </div>
 
               <form onSubmit={post} className="shrink-0 border-b-2 border-black p-5 dark:border-neutral-800">
-                <label className="mb-2 block text-[10px] font-bold uppercase tracking-widest text-neutral-500">Laissez une trace</label>
+                <label className="mb-2 block text-lg font-bold uppercase tracking-widest text-neutral-500">Laissez une trace</label>
                 <div className="flex gap-2">
                   <input
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     placeholder="Un mot sympa, un retour, un bonjour…"
-                    className="min-w-0 flex-1 rounded-lg border-2 border-black bg-white px-3 py-2.5 text-sm focus:outline-none dark:border-neutral-700 dark:bg-neutral-900"
+                    className="min-w-0 flex-1 rounded-lg border-2 border-black bg-white px-3 py-2.5 text-xl focus:outline-none dark:border-neutral-700 dark:bg-neutral-900"
                   />
                   <button
                     type="submit"
@@ -133,19 +133,19 @@ export function Guestbook() {
                     >
                       <div className="mb-2 flex items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
-                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black text-[11px] font-bold text-white dark:bg-white dark:text-black">
+                          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-black text-lg font-bold text-white dark:bg-white dark:text-black">
                             {m.name[0]}
                           </div>
-                          <span className="truncate text-sm font-bold">{m.name}</span>
+                          <span className="truncate text-xl font-bold">{m.name}</span>
                           {m.pinned && (
-                            <span className="flex items-center gap-1 rounded bg-neutral-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
+                            <span className="flex items-center gap-1 rounded bg-neutral-100 px-1.5 py-0.5 text-lg font-bold uppercase text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
                               <Pin className="h-2.5 w-2.5" /> Épinglé
                             </span>
                           )}
                         </div>
-                        <span className="shrink-0 text-[10px] text-neutral-500">{m.date}</span>
+                        <span className="shrink-0 text-lg text-neutral-500">{m.date}</span>
                       </div>
-                      <p className="text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">{m.message}</p>
+                      <p className="text-xl leading-relaxed text-neutral-700 dark:text-neutral-300">{m.message}</p>
                     </motion.li>
                   ))}
                 </AnimatePresence>

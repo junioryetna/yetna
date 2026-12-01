@@ -143,7 +143,7 @@ function MascotSprite({ m, onPoke }: { m: Mascot; onPoke: () => void }) {
       {m.speech && (
         <div
           key={m.speech}
-          className="absolute bottom-[78px] left-1/2 whitespace-nowrap rounded-lg border-2 border-black bg-white px-2.5 py-1 text-[11px] font-bold text-black shadow-[2px_2px_0_0_#000] dark:border-white dark:bg-neutral-900 dark:text-white dark:shadow-[2px_2px_0_0_rgba(255,255,255,0.25)]"
+          className="absolute bottom-[78px] left-1/2 whitespace-nowrap rounded-lg border-2 border-black bg-white px-2.5 py-1 text-lg font-bold text-black shadow-[2px_2px_0_0_#000] dark:border-white dark:bg-neutral-900 dark:text-white dark:shadow-[2px_2px_0_0_rgba(255,255,255,0.25)]"
           style={{ animation: 'speechPop 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards' }}
         >
           {m.speech}
@@ -153,12 +153,12 @@ function MascotSprite({ m, onPoke }: { m: Mascot; onPoke: () => void }) {
 
       {/* State marks above the head */}
       {m.state === 'sleeping' && (
-        <div className="absolute -top-5 right-0 animate-pulse text-xs font-black text-black dark:text-white">
-          z <span className="text-sm">Z</span>
+        <div className="absolute -top-5 right-0 animate-pulse text-lg font-black text-black dark:text-white">
+          z <span className="text-xl">Z</span>
         </div>
       )}
       {m.state === 'running' && (
-        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-lg font-black text-black dark:text-white">!</div>
+        <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-xl font-black text-black dark:text-white">!</div>
       )}
 
       {/* Ground shadow */}
@@ -184,7 +184,7 @@ function MascotSprite({ m, onPoke }: { m: Mascot; onPoke: () => void }) {
           <Eyes state={m.state} />
 
           {m.id === 'thief' ? (
-            <span className="absolute -bottom-1 -right-2 rounded border-2 border-black bg-white px-1 text-[8px] font-black leading-tight text-black dark:border-white dark:bg-black dark:text-white">
+            <span className="absolute -bottom-1 -right-2 rounded border-2 border-black bg-white px-1 text-base font-black leading-tight text-black dark:border-white dark:bg-black dark:text-white">
               {'</>'}
             </span>
           ) : (
